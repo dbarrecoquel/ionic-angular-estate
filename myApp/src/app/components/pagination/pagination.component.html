@@ -1,0 +1,23 @@
+<div class="pagination" *ngIf="totalPages > 1">
+
+  <ion-button (click)="prev()" [disabled]="page === 0">
+    Prev
+  </ion-button>
+
+  <ion-button
+  *ngFor="let p of pages"
+  size="small"
+  fill="outline"
+  (click)="goTo(p)"
+  [color]="p === page ? 'primary' : 'medium'"
+  [disabled]="p === '...'">
+
+ {{ displayPage(p) }}
+
+</ion-button>
+
+  <ion-button (click)="next()" [disabled]="page === totalPages - 1">
+    Next
+  </ion-button>
+
+</div>

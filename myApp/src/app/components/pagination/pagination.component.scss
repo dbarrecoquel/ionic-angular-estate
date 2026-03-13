@@ -1,0 +1,29 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #f2f2f2;
+}
+
+button.active {
+  background: #3880ff;
+  color: white;
+  border-color: #3880ff;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
