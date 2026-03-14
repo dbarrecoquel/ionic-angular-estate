@@ -1,7 +1,6 @@
 import {
   Injectable,
-  signal,
-  computed
+  signal
 } from '@angular/core'
 
 import { AdsTypeService } from '../services/ads-type.service'
@@ -12,28 +11,18 @@ import { AdsType } from '../models/adsType/adstype.model'
 })
 export class AdsTypeStore {
 
-  constructor(private service: AdsTypeService) {}
+  constructor(private adsTypeService: AdsTypeService) {}
 
   private adsTypesSignal = signal<AdsType[]>([])
-  private loadingSignal = signal(false)
 
-  adsTypes = computed(() => this.adsTypesSignal())
-  isLoading = computed(() => this.loadingSignal())
+  adsTypes = this.adsTypesSignal.asReadonly()
 
   loadAdsTypes() {
 
-    // cache
     if (this.adsTypesSignal().length > 0) return
 
-    this.loadingSignal.set(true)
-
-    this.service.getAdsType().subscribe({
-      next: res => {
-        this.adsTypesSignal.set(res)
-        this.loadingSignal.set(false)
-      },
-      error: () => this.loadingSignal.set(false)
-    })
+    this.adsTypeService.getAdsType()
+      .subscribe(types => this.adsTypesSignal.set(types))
 
   }
 

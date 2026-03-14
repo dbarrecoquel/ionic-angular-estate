@@ -12,8 +12,7 @@
       <ion-title size="large">Blank</ion-title>
     </ion-toolbar>
   </ion-header>
-      <app-ads-filters
-      (filtersChange)="updateUrl($event)">
+      <app-ads-filters>
       </app-ads-filters>
 
       <ion-grid>
@@ -39,8 +38,7 @@
       </ion-grid>
       <app-pagination
         [page]="adsStore.page()"
-        [totalPages]="adsStore.totalPages()"
-        (pageChange)="updateUrl({page:$event})">
+        [totalPages]="adsStore.totalPages()">
       ></app-pagination>
   
   

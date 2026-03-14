@@ -1,8 +1,7 @@
 import {
   Injectable,
   signal,
-  computed,
-  effect
+  computed
 } from '@angular/core'
 
 import { toObservable } from '@angular/core/rxjs-interop'
@@ -14,10 +13,9 @@ import {
 } from 'rxjs'
 
 import { AdsService } from '../services/ads'
-import { AdsResponse } from '../models/adsResponse/ads-response.model'
 import { Ads } from '../models/ads/ads.model'
+import { AdsResponse } from '../models/adsResponse/ads-response.model'
 import { AdsRequest } from '../models/adsRequest/ads-request.model'
-import { AdsType } from '../models/adsType/adstype.model'
 
 @Injectable({
   providedIn: 'root'
@@ -42,9 +40,11 @@ export class AdsStore {
 
   }
 
+  // STATE
+
   private adsResponse = signal<AdsResponse | null>(null)
   private currentAd = signal<Ads | null>(null)
-  private adsType = signal<AdsType[] | null>(null)
+
   private loading = signal(false)
 
   request = signal<AdsRequest>({
@@ -52,13 +52,21 @@ export class AdsStore {
     size: 12
   })
 
+  // SELECTORS
+
   ads = computed(() => this.adsResponse()?.content ?? [])
+
   page = computed(() => this.adsResponse()?.page ?? 0)
+
   totalPages = computed(() => this.adsResponse()?.totalPages ?? 0)
+
   totalElements = computed(() => this.adsResponse()?.totalElements ?? 0)
 
   ad = this.currentAd
+
   isLoading = this.loading
+
+  // ACTIONS
 
   updateRequest(patch: Partial<AdsRequest>) {
 
@@ -76,6 +84,7 @@ export class AdsStore {
     }
 
     this.request.set(next)
+
   }
 
   loadAdById(id: number) {
@@ -84,13 +93,14 @@ export class AdsStore {
 
     this.loading.set(true)
 
-    this.adsService.getAdsById(id).subscribe({
-      next: ad => {
-        this.currentAd.set(ad)
-        this.loading.set(false)
-      },
-      error: () => this.loading.set(false)
-    })
+    this.adsService.getAdsById(id)
+      .subscribe({
+        next: ad => {
+          this.currentAd.set(ad)
+          this.loading.set(false)
+        },
+        error: () => this.loading.set(false)
+      })
 
   }
 
