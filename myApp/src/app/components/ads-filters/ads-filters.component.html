@@ -1,42 +1,28 @@
 <ion-card>
-
   <ion-card-content>
-
     <ion-grid>
-
       <ion-row>
-
         <ion-col size="12" size-md="3">
-
           <ion-input
             placeholder="Recherche"
             (ionInput)="updateSearch($event.detail.value)">
           </ion-input>
-
         </ion-col>
-
         <ion-col size="12" size-md="2">
-
           <ion-input
             type="number"
             placeholder="Prix min"
             (ionInput)="updateMinPrice($event.detail.value)">
           </ion-input>
-
         </ion-col>
-
         <ion-col size="12" size-md="2">
-
           <ion-input
             type="number"
             placeholder="Prix max"
             (ionInput)="updateMaxPrice($event.detail.value)">
           </ion-input>
-
         </ion-col>
-
         <ion-col size="12" size-md="2">
-
           <ion-select
             placeholder="Type"
             (ionChange)="updateAdsType($event.detail.value)">
@@ -48,15 +34,10 @@
               {{ type.name }}
 
             </ion-select-option>
-
           </ion-select>
-
         </ion-col>
-
       </ion-row>
-
     </ion-grid>
-
   </ion-card-content>
 
 </ion-card>

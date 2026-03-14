@@ -21,7 +21,7 @@
                     size-sm="6"
                     size-md="4"
                     size-lg="3" *ngFor="let ad of adsStore.ads()">
-            <ion-card [routerLink]="['/ads', ad.id]" button="true">
+            <ion-card [routerLink]="['/ads', ad.id]"routerDirection="forward">
               <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/card-media.png" />
               <ion-card-header>
                 <ion-card-subtitle>{{ad.adsTypeDto.name}}</ion-card-subtitle>

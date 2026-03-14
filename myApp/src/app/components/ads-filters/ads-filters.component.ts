@@ -52,7 +52,7 @@ export class AdsFiltersComponent {
   updateMinPrice(value: string | number | null | undefined) {
 
     this.adsStore.updateRequest({
-      minPrice: Number(value ?? 0),
+      minPrice: Number(value ?? undefined),
       page: 0
     })
 
@@ -61,7 +61,7 @@ export class AdsFiltersComponent {
   updateMaxPrice(value: string | number | null | undefined) {
 
     this.adsStore.updateRequest({
-      maxPrice: Number(value ?? 0),
+      maxPrice: Number(value ?? undefined),
       page: 0
     })
 
@@ -70,7 +70,7 @@ export class AdsFiltersComponent {
   updateAdsType(value: string | number | null | undefined) {
 
     this.adsStore.updateRequest({
-      adsType: Number(value ?? 0),
+      adsType: Number(value ?? undefined),
       page: 0
     })
 

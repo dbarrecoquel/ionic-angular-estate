@@ -2,6 +2,9 @@
   <ion-toolbar>
     <ion-title>ads-details</ion-title>
   </ion-toolbar>
+  <ion-buttons slot="start">
+    <ion-back-button defaultHref="/home"></ion-back-button>
+  </ion-buttons>
 </ion-header>
 
 <ion-content [fullscreen]="true">
@@ -12,17 +15,48 @@
   </ion-header>
   <ng-container *ngIf="adsStore.ad() as ad">
 
-      <ion-card>
-        <img src="https://ionicframework.com/docs/img/demos/card-media.png">
-        <ion-card-header>
-          <ion-card-subtitle>{{ ad.adsTypeDto.name }}</ion-card-subtitle>
-          <ion-card-title>{{ ad.name }} - {{ ad.price }} €</ion-card-title>
-        </ion-card-header>
-        <ion-card-content>
-          <p>{{ ad.description }}</p>
-          <p>Surface : {{ ad.surface }} m²</p>
-          <p>Pièces : {{ ad.rooms }}</p>
-        </ion-card-content>
-      </ion-card>
+    <ion-grid class="ads-details">
+      <ion-row>
+        <ion-col size="12" size-md="5">
+          <img
+            class="ads-image"
+            src="https://ionicframework.com/docs/img/demos/card-media.png">
+
+        </ion-col>
+        <ion-col size="12" size-md="7">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-subtitle>
+                {{ ad.adsTypeDto.name }}
+              </ion-card-subtitle>
+              <ion-card-title>
+                {{ ad.name }}
+              </ion-card-title>
+              <div class="price">
+                {{ ad.price }} €
+              </div>
+            </ion-card-header>
+
+            <ion-card-content>
+              <p class="description">
+                {{ ad.description }}
+              </p>
+              <div class="infos">
+                <div>
+                  <strong>Surface</strong>
+                  <span>{{ ad.surface }} m²</span>
+                </div>
+                <div>
+                  <strong>Pièces</strong>
+                  <span>{{ ad.rooms }}</span>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
   </ng-container>
+
 </ion-content>
